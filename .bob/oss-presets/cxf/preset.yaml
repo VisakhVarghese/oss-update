@@ -1,0 +1,61 @@
+preset:
+  # Basic Information
+  name: CXF
+  display_name: Apache CXF
+  maven_group: org.apache.cxf
+  
+  # Version Configuration
+  version_mapping:
+    current: "3.5.5"
+    target: "3.5.9"
+    security_suffix: ".1"  # Security bundles use 3.5.9.1 instead of 3.5.9
+  
+  # Workflow Configuration (relative to preset directory)
+  workflows:
+    prerequisite: workflow-0-prerequisite-artifactory-upload.md
+    execution:
+      - id: 1
+        name: JAX-WS Core & Transport
+        file: workflow-1-jaxws-core-transport.md
+        bundles: 11
+        fat_tests: 3
+      - id: 2
+        name: JAX-WS Security & Policy
+        file: workflow-2-jaxws-security-policy.md
+        bundles: 10
+        fat_tests: 15
+      - id: 3
+        name: JAX-RS Core & Client
+        file: workflow-3-jaxrs-core-client.md
+        bundles: 4
+        fat_tests: 3
+      - id: 4
+        name: JAX-RS MicroProfile REST Client
+        file: workflow-4-jaxrs-mp-restclient.md
+        bundles: 4
+        fat_tests: 7
+  
+  # Bundle Patterns
+  bundle_patterns:
+    - com.ibm.ws.org.apache.cxf.cxf.*.3.2
+    - com.ibm.ws.jaxws.*
+    - com.ibm.ws.jaxrs.*
+  
+  # Maven Files to Update
+  maven_files:
+    - dev/cnf/oss_dependencies.maven
+    - dev/cnf/oss_ibm.maven
+    - dev/cnf/oss_source_dependencies.maven
+    - dev/cnf/oss_ibm_source_dependencies.maven
+  
+  # Behavior Flags
+  skip_discovery: true  # Use pre-defined workflows instead of discovery
+  
+  # Library-Specific Notes
+  notes:
+    - Security bundles use version suffix .1 (e.g., 3.5.9.1 instead of 3.5.9)
+    - Focus on JAX-WS and JAX-RS overlays
+    - WSDL generation requires verification
+    - SAML processing changes need careful review
+
+# Made with Bob

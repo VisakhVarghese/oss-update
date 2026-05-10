@@ -1,0 +1,52 @@
+preset:
+  # Basic Information
+  name: JAXB-4.x
+  display_name: Glassfish JAXB 4.x
+  maven_group: org.glassfish.jaxb
+  
+  # Version Configuration
+  version_mapping:
+    current: "4.0.1"
+    target: "4.0.7"
+    version_pattern: "4\\.0\\.\\d+"  # Matches 4.0.x versions only
+  
+  # Workflow Configuration (relative to preset directory)
+  workflows:
+    execution:
+      - id: 1
+        name: JAXB 4.0 Tools Bundle
+        file: workflow-1-jaxb-4.0-tools.md
+        bundles: 1
+        fat_tests: 1
+  
+  # Bundle Patterns (specific to JAXB 4.x, NOT 3.x or 2.x)
+  bundle_patterns:
+    - io.openliberty.xmlBinding.4.0.internal.tools
+  
+  # Maven Artifacts (JAXB 4.x only)
+  maven_artifacts:
+    - org.glassfish.jaxb:jaxb-core
+    - org.glassfish.jaxb:jaxb-runtime
+    - org.glassfish.jaxb:jaxb-xjc
+    - org.glassfish.jaxb:jaxb-jxc
+    - org.glassfish.jaxb:txw2
+    - org.glassfish.jaxb:codemodel
+    - org.glassfish.jaxb:xsom
+  
+  # Maven Files to Update
+  maven_files:
+    - dev/cnf/oss_dependencies.maven
+  
+  # Behavior Flags
+  skip_discovery: true  # Use pre-defined workflow instead of discovery
+  
+  # Library-Specific Notes
+  notes:
+    - "JAXB 4.x is for Jakarta EE 10+ (jakarta.xml.bind namespace)"
+    - "Do NOT confuse with JAXB 3.x (Jakarta EE 9) or JAXB 2.x (Java EE 8)"
+    - "Version pattern 4.0.x ensures only 4.0 series updates"
+    - "Single bundle update with minimal overlays"
+    - "Check release notes for UTF8XmlOutput or performance regressions"
+    - "FAT tests validate marshalling/unmarshalling functionality"
+
+# Made with Bob
